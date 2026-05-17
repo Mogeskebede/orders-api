@@ -8,7 +8,8 @@ metadata:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
-    alb.ingress.kubernetes.io/subnets: subnet-051fccdd974b3164a,subnet-0a6898e9856cfb552,subnet-007f669f06b96076a
+    alb.ingress.kubernetes.io/subnets:
+      #add your public subnets ID here
 
 spec:
   ingressClassName: alb
