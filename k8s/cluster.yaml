@@ -1,0 +1,16 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: orders-platform-cluster
+  region: us-east-1
+
+vpc:
+  cidr: 10.0.0.0/16
+
+managedNodeGroups:
+- name: orders-platform
+  instanceType: t3.medium
+  desiredCapacity: 2
+  minSize: 2
+  maxSize: 3
+  volumeSize: 20

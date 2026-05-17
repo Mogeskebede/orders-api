@@ -1,0 +1,38 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orders-platform-ingress
+  namespace: orders-platform
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/subnets: subnet-051fccdd974b3164a,subnet-0a6898e9856cfb552,subnet-007f669f06b96076a
+
+spec:
+  ingressClassName: alb
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: web-frontend
+            port:
+              number: 3000
+      - path: /orders
+        pathType: Prefix
+        backend:
+          service:
+            name: orders-api
+            port:
+              number: 8000
+      - path: /reserve
+        pathType: Prefix
+        backend:
+          service:
+            name: inventory-api
+            port:
+              number: 5000
